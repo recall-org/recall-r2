@@ -4,7 +4,7 @@ Cloudflare R2 transport for Recall's manual remote synchronization. The plugin
 stores one R2 destination and exchanges objects through the S3 API. Recall core
 owns session identity, merging, the local index, and readable source hosts.
 
-This extension requires Recall 0.6.0 or newer and is not yet installable from
+This extension requires Recall 0.6.5 or newer and is not yet installable from
 the official catalog. No cloud resources are created by configuration or the
 read probe.
 
@@ -71,9 +71,9 @@ round trip.
 From the repository root:
 
 ```sh
-cargo build -p recall-r2 --locked
-cargo test -p recall-r2 --locked
-cargo clippy -p recall-r2 --all-targets --locked -- -D warnings
+cargo build --locked
+cargo test --locked
+cargo clippy --all-targets --locked -- -D warnings
 ```
 
 The pinned AWS dependencies require Rust 1.94.1 or newer. SDK dependencies stay
@@ -104,7 +104,7 @@ not access the service or save keys.
 
 `--recall-remote-transport` reads one JSON object from stdin and writes one JSON
 object to stdout. It implements transport version 1 with `probe`, `list`, `get`,
-and `put`. See the companion core's `docs/remote-transport.md` for the
+and `put`. See the [Recall transport contract](https://github.com/samzong/Recall/blob/main/docs/remote-transport.md) for the
 complete contract. Requests and responses are bounded to 2 MiB; object data
 uses core-owned absolute temporary paths and an independent byte limit.
 
@@ -126,11 +126,12 @@ HTTP errors, and missing buckets never mean an empty library.
 
 ## Release and acceptance
 
-The package participates in the existing independent extension release workflow.
-Adding its initial version can trigger publication when merged. Merge requires
-joint acceptance, explicit release authorization, and an available compatible
-core 0.6.0 release. The manifest declares CLI protocol 2 and minimum core 0.6.0;
-the object transport independently uses version 1.
+The standalone release workflow uses `v<version>` tags. The version in
+`Cargo.toml`, the tag, and the binary manifest must match. Tags do not appear
+automatically after merge. Publishing a release requires explicit owner authorization.
+After publication, `catalog-sync.yml` in `recall-org/extensions` updates the
+registry. The manifest declares CLI protocol 2 and minimum core 0.6.5.
+The object transport independently uses version 1.
 
 Release acceptance includes the normal manifest, four target archives,
 checksums, and generated catalog installation. Live service acceptance also
