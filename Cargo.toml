@@ -5,7 +5,7 @@ edition = "2024"
 rust-version = "1.94.1"
 license = "MIT"
 description = "Cloudflare R2 transport for Recall remote synchronization"
-repository = "https://github.com/samzong/Recall"
+repository = "https://github.com/recall-org/recall-r2"
 publish = false
 
 [dependencies]
