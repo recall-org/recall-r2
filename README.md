@@ -4,9 +4,9 @@ Cloudflare R2 transport for Recall's manual remote synchronization. The plugin
 stores one R2 destination and exchanges objects through the S3 API. Recall core
 owns session identity, merging, the local index, and readable source hosts.
 
-This extension requires Recall 0.6.5 or newer and is not yet installable from
-the official catalog. No cloud resources are created by configuration or the
-read probe.
+This extension requires Recall 0.6.5 or newer. Install the published release from
+the official catalog with `recall ext install r2`. Configuration and the read
+probe do not create cloud resources.
 
 ## Connect
 
@@ -86,11 +86,10 @@ downloads, immutable writes, lost responses, and identical concurrent writes.
 They do not establish compatibility with a live R2 account or two-machine
 acceptance.
 
-Before publication, use an isolated configuration/data directory to test the
-managed executable layout with exact core and plugin binary checksums. The
-public `recall ext install r2` path becomes usable only after compatible release
-assets and the generated official catalog entry exist. Do not add a PATH
-discovery workaround or modify the generated catalog for local testing.
+Test an unreleased build in an isolated configuration and data directory.
+Match the managed executable layout and exact binary checksums. Published
+versions install from the official catalog with `recall ext install r2`.
+Do not add a `PATH` workaround or edit the generated catalog for local tests.
 
 ## Internal interfaces
 
