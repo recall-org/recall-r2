@@ -103,7 +103,7 @@ not access the service or save keys.
 
 `--recall-remote-transport` reads one JSON object from stdin and writes one JSON
 object to stdout. It implements transport version 1 with `probe`, `list`, `get`,
-and `put`. See the [Recall transport contract](https://github.com/samzong/Recall/blob/main/docs/remote-transport.md) for the
+and `put`. See the [Recall transport contract](https://github.com/recall-org/Recall/blob/main/docs/remote-transport.md) for the
 complete contract. Requests and responses are bounded to 2 MiB; object data
 uses core-owned absolute temporary paths and an independent byte limit.
 
